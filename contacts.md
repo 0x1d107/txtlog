@@ -1,4 +1,4 @@
-title: Contacts an other personal info
+title: Contacts and other personal info
 date: 2023-02-14
 
 # About me
