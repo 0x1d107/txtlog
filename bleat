@@ -4,7 +4,6 @@ FEED_FILE="0x1d107.xml"
 TITLE="0x1d107's microblog posts"
 LINK="https://0x1d107.xyz/$FEED_FILE"
 post=$(mktemp post.XXXXXX)
-post_date=$(date -R)
 $EDITOR $post
 if [ ! -s $post ] ;
 then 

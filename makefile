@@ -4,18 +4,23 @@ styles=$(wildcard *.css)
 misc=$(wildcard *.xml) $(wildcard *.xsl) $(wildcard *.js) $(wildcard static/*) robots.txt favicon.ico vendor/ 
 all:html/index.html html/feed.xml $(pages)
 
-html/index.html:mkindex.sh README $(pages) $(styles) $(misc)
-	bash mkindex.sh > $@
-	bash mktags.sh
+html/index.html:bin/mkindex.sh README $(pages) $(styles) $(misc)
+	bash bin/mkindex.sh > $@
+	bash bin/mktags.sh
 	cp -r $(styles) $(misc) html/
-html/feed.xml:mkfeed.sh $(pages)
-	bash mkfeed.sh > $@
+html/feed.xml:bin/mkfeed.sh $(pages)
+	bash bin/mkfeed.sh > $@
 
-html/%.html:%.md
+html/%.html:%.md bin/itex2MML
 	mkdir -p html
-	lowdown -s --parse-math -mcss=style.css -thtml $<  | python postproc.py > $@
-	bash lazyidx.sh $<
-	bash lazyfeed.sh $<
+	lowdown -s --parse-math -mcss=style.css -thtml $<  | bash bin/proc.sh > $@
+	bash bin/lazyidx.sh $<
+	bash bin/lazyfeed.sh $<
+
+bin/itex2MML:
+	make -C bin/itex-src itex2MML
+	ln bin/itex-src/itex2MML bin/itex2MML
+
 publish: all
 	#git add *.md
 	#git commit -am 'edit articles'

@@ -1,3 +1,4 @@
+#!/bin/bash
 md=$1
 html=${md%.md}.html
 title=$(lowdown -Xtitle $md)

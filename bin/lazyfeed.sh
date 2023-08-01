@@ -1,3 +1,4 @@
+#!/bin/bash
 HOST="https://0x1d107.xyz"
 TITLE="Blog feed"
 md=$1

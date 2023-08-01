@@ -1,3 +1,4 @@
+#!/bin/bash
 cat <<HDR
 <html>
 	<head>

@@ -1,0 +1,52 @@
+#!/bin/bash
+IFS=''
+STATE=""
+SRCLANG="txt"
+while read -r LINE
+do
+case $STATE in
+    '')
+        [ "$LINE" != '(pre' ]&&echo "$LINE"
+        ;;
+esac
+case $LINE in
+    '(pre')
+        STATE='pre'
+        ;;
+    '(code')
+        if [ "$STATE" = 'pre' ]
+        then
+            STATE='code'
+            TMP="$(mktemp /tmp/pyxiehilite.XXXXXX)"
+            echo -n > $TMP 
+        fi
+        ;;
+    ')code')
+        if [ "$STATE" = 'code' ]
+        then
+            STATE='pre'
+xml depyx $TMP|xml unesc| source-highlight -s $SRCLANG  -f xhtml-css|\
+    sed 's/\$/\&amp;#36;/g;s/\\/\&amp;#92;/g'|xml pyx|sed '/^C/d'
+            SRCLANG='txt'
+            rm $TMP
+            unset TMP
+        fi
+        ;;
+    ')pre')
+        if [ "$STATE" = 'pre' ]
+        then
+            STATE=''
+        fi
+        ;;
+    "Aclass language-"*)
+        SRCLANG=${LINE##*-}
+        ;;
+    -*)
+            if [ "$STATE" = "code" ]
+            then
+                echo "$LINE" >> $TMP
+            fi
+        ;;
+
+esac
+done
