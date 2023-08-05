@@ -4,6 +4,12 @@ body {
   font-weight: normal;
   font-style: normal;
 }
+.newfile {
+    color: #00FF00;
+}
+.oldfile {
+    color: #ff0000;
+}
 
 .keyword {
   color: #B26818;
