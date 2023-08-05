@@ -3,6 +3,7 @@ EDITOR=${EDITOR:-vim}
 FEED_FILE="0x1d107.xml"
 TITLE="0x1d107's microblog posts"
 LINK="https://0x1d107.xyz/$FEED_FILE"
+POST_LIMIT=50
 post=$(mktemp post.XXXXXX)
 $EDITOR $post
 if [ ! -s $post ] ;
@@ -10,7 +11,7 @@ then
     rm $post
     exit 1
 fi
-#Download latest version
+#Download the latest version
 curl -L "$LINK" > $FEED_FILE
 [ -s "$FEED_FILE" ] || cat > "$FEED_FILE" <<TEMPLATE
 <rss version="2.0">
@@ -55,4 +56,5 @@ else
            "${XMLARGS[@]}"\
         $FEED_FILE
 fi
+xml ed -L -d "/rss/channel/item[position()>$POST_LIMIT]" $FEED_FILE
 rm $post
