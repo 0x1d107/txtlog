@@ -12,6 +12,8 @@ stuff.
 ## About the blog generator
 update: I've published the repo [here](https://github.com/0x1d107/txtlog).
 
+update 2023-08-03: moved the repo [here](https://git.0x1d107.xyz/0x1d107/txtlog)
+
 The main part of the blog generator is just a makefile. Make tracks files that changed and generates
 the repective html output. For markdown to html conversion I use
 [lowdown](https://kristaps.bsd.lv/lowdown/) translator. As for the two "dynamic" files, `index.html`
