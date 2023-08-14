@@ -1,5 +1,5 @@
-md=$(wildcard *.md)
-pages=$(patsubst %.md,html/%.html,$(md))
+md=$(wildcard posts/*.md)
+pages=$(patsubst posts/%.md,html/%.html,$(md))
 styles=$(wildcard *.css)
 misc=$(wildcard *.xml) $(wildcard *.xsl) $(wildcard *.js) $(wildcard static/*) robots.txt favicon.ico vendor/ 
 all:html/index.html html/feed.xml $(pages)
@@ -11,7 +11,7 @@ html/index.html:bin/mkindex.sh README $(pages) $(styles) $(misc)
 html/feed.xml:bin/mkfeed.sh $(pages)
 	bash bin/mkfeed.sh > $@
 
-html/%.html:%.md bin/itex2MML
+html/%.html:posts/%.md bin/itex2MML
 	mkdir -p html
 	lowdown -s --parse-math -mcss=style.css -thtml $<  | bash bin/proc.sh > $@
 	bash bin/lazyidx.sh $<

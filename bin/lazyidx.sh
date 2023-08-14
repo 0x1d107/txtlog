@@ -1,9 +1,9 @@
 #!/bin/bash
-md=$1
+md="$(basename $1)"
 html=${md%.md}.html
-title=$(lowdown -Xtitle $md)
-datetime=$(lowdown -Xdate $md)
-tags="$(lowdown -mtags='' -Xtags $md|tr '[:upper:]' '[:lower:]')"
+title=$(lowdown -Xtitle $1)
+datetime=$(lowdown -Xdate $1)
+tags="$(lowdown -mtags='' -Xtags $1|tr '[:upper:]' '[:lower:]')"
 mkdir -p lazyfeed/tags
 idx=$datetime.$html.idx.html
 tag_links=""
