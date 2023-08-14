@@ -4,7 +4,7 @@ TITLE="Blog feed"
 md=$1
 html=${md%.md}.html
 xdate=$(lowdown -Xdate $md)
-pubdate=$(date --date=$xdate -R)
+pubdate=$(date --date=$xdate -Ru)
 mkdir -p lazyfeed
 
 cat > "lazyfeed/${xdate}.${html}.item.xml" << ITM 
