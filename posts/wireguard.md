@@ -237,8 +237,11 @@ internal: wg0 port=1080
 # no auth
 socksmethod: none
 clientmethod: none
+client pass {
+        from: 10.0.0.0/24 port 1-65535 to: 0.0.0.0/0
+}
 socks pass{
-	from:10.0.0.0/24 to: 0.0.0.0/0
+	from: 10.0.0.0/24 to: 0.0.0.0/0
 	protocol: tcp udp
 }
 ```
