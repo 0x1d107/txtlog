@@ -26,7 +26,7 @@ publish: all
 	#git commit -am 'edit articles'
 	#git push
 	cp -r $(styles) $(misc) html/
-	rsync -avz --delete --progress --rsh='ssh -i ~/.ssh/vultr_id_ed25519' html/ root@vultr:/var/www/html/
+	rsync -avzu --delete --progress --rsh='ssh -i ~/.ssh/vultr_id_ed25519' html/ root@vultr:/var/www/html/
 clean:
 	rm -rvf html lazyfeed
 .PHONY: clean publish
