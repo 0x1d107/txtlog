@@ -5,14 +5,14 @@ TITLE="0x1d107's microblog posts"
 LINK="https://0x1d107.xyz/$FEED_FILE"
 POST_LIMIT=50
 post=$(mktemp post.XXXXXX)
+#Download the latest version
+curl -L "$LINK" > $FEED_FILE
 $EDITOR $post
 if [ ! -s $post ] ;
 then 
     rm $post
     exit 1
 fi
-#Download the latest version
-curl -L "$LINK" > $FEED_FILE
 [ -s "$FEED_FILE" ] || cat > "$FEED_FILE" <<TEMPLATE
 <rss version="2.0">
     <channel>
