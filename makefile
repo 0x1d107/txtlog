@@ -1,8 +1,9 @@
 md=$(wildcard posts/*.md)
 pages=$(patsubst posts/%.md,html/%.html,$(md))
+gzip=$(patsubst html/%.html,html/%.html.gz,$(pages))
 styles=$(wildcard *.css)
 misc=$(wildcard *.xml) $(wildcard *.xsl) $(wildcard *.js) $(wildcard static/*) robots.txt favicon.ico vendor/ 
-all:html/index.html html/feed.xml $(pages)
+all:html/index.html.gz html/feed.xml.gz $(gzip)
 
 html/index.html:bin/mkindex.sh README $(pages) $(styles) $(misc)
 	bash bin/mkindex.sh > $@
@@ -16,15 +17,16 @@ html/%.html:posts/%.md bin/itex2MML
 	lowdown -s --parse-math -mcss=style.css -thtml $<  | bash bin/proc.sh > $@
 	bash bin/lazyidx.sh $<
 	bash bin/lazyfeed.sh $<
+html/%.html.gz: html/%.html
+	gzip -k $^
+html/%.xml.gz: html/%.xml
+	gzip -k $^
 
 bin/itex2MML:
 	make -C bin/itex-src itex2MML
 	ln bin/itex-src/itex2MML bin/itex2MML
 
 publish: all
-	#git add *.md
-	#git commit -am 'edit articles'
-	#git push
 	cp -r $(styles) $(misc) html/
 	rsync -avzu --delete --progress --rsh='ssh -i ~/.ssh/vultr_id_ed25519' html/ root@vultr:/var/www/html/
 clean:
