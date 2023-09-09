@@ -11,7 +11,7 @@ cat > "lazyfeed/${xdate}.${html}.item.xml" << ITM
 	<item>
 		<title>$(lowdown -Xtitle $1)</title>
 		<link>${HOST}/${html}</link>
-		<description><![CDATA[$(awk -vRS= 'NR==2' $1|lowdown)]]></description>
+		<description><![CDATA[$(awk -vRS= 'NR==2' $1|sed "/^# /d"|lowdown)]]></description>
 		<pubDate>${pubdate}</pubDate>
 		<guid>${HOST}/${html}</guid>
 	</item>
