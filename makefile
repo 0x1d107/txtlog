@@ -8,7 +8,7 @@ all:html/index.html.gz html/feed.xml.gz $(gzip)
 html/index.html:bin/mkindex.sh README $(pages) $(styles) $(misc)
 	bash bin/mkindex.sh > $@
 	bash bin/mktags.sh
-	cp -r $(styles) $(misc) html/
+	cp -rp $(styles) $(misc) html/
 html/feed.xml:bin/mkfeed.sh $(pages)
 	bash bin/mkfeed.sh > $@
 
@@ -18,16 +18,16 @@ html/%.html:posts/%.md bin/itex2MML
 	bash bin/lazyidx.sh $<
 	bash bin/lazyfeed.sh $<
 html/%.html.gz: html/%.html
-	gzip -k $^
+	gzip -fk $^
 html/%.xml.gz: html/%.xml
-	gzip -k $^
+	gzip -fk $^
 
 bin/itex2MML:
 	make -C bin/itex-src itex2MML
 	ln bin/itex-src/itex2MML bin/itex2MML
 
 publish: all
-	cp -r $(styles) $(misc) html/
+	cp -rp $(styles) $(misc) html/
 	rsync -avzu --delete --progress --rsh='ssh -i ~/.ssh/vultr_id_ed25519' html/ root@vultr:/var/www/html/
 clean:
 	rm -rvf html lazyfeed
