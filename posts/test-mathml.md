@@ -1,6 +1,6 @@
 title: MathML rendering test
 date: 2023-03-21
-tags: blog projects
+tags: projects math
 
 # MathML rendering
 [MathML](https://www.w3.org/Math/) is a XML-based mathematical markup language for describing mathematical 

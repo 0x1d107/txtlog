@@ -2,3 +2,5 @@ html
 vendor
 lazyfeed
 0x1d107.xml
+bin/itex-src
+bin/itex2MML

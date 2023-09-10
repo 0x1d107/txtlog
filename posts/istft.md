@@ -8,7 +8,7 @@ a certain time. For example, it can be used to compensate for the diispation of 
 
 To know what frequencies are present in the signal mathematicians usually use the *Fourier transform*. 
 
-$$\hat{f}(\omega) = \int_{\infty}^{\infty} f(x) e^{-2\pi i}\, dx$$
+$$\hat{f}(\omega) = \int_{-\infty}^{\infty} f(x) e^{-2\pi i}\, dx$$
 
 Or its discrete variant
 
@@ -53,11 +53,22 @@ The STFT is invertable, so the signal can be
 reconstructed from its STFT matrix. This allows us to modify frequencies of the signal at a certain time window.
 But not every STFT matrix has a real corresponding signal. A naive implementation of the inverse STFT of a modified STFT matrix can result in discontinuity at the windows' borders.
 
-To avoid the discontinuity, ...
+The estimation of the signal obtained by minimizing the error is decribed in the [IEEE paper by Griffin et al.](https://ieeexplore.ieee.org/document/1164317) 
 
-TODO:
+$$x(n) = \frac{\sum_{m=-\infty}^{\infty}y(m,n)w(m - n)}{\sum_{m=-\infty}^{\infty}w^2(m-n)}$$
 
-* peaks ..
-* estimation with LSM..
-* code ..
+Here's a simple python implementation of the algorithm:
 
+```py
+def istft(spectogram, nperseg, noverlap):
+    window = np.hanning(nperseg)
+    window_step = nperseg - noverlap
+    signal_len = (spectogram.shape[1] + 1) * window_step
+    x = np.zeros(signal_len) 
+    norm = np.zeros(signal_len) 
+    for n, i  in enumerate(range(0, signal_len - window_step, window_step)):
+        x[i:i+nperseg] += np.real(np.fft.irfft(spectogram[:, n])) * window
+        norm[i:i+nperseg] += window * window
+    x /= np.where(norm > 1e-10, norm, 1.0)
+    return x[window_step:]
+```
