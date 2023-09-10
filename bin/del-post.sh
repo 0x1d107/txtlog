@@ -7,4 +7,5 @@ find lazyfeed/tags -xtype l -delete
 find lazyfeed/tags -type d -empty -delete
 rm -f html/tag-*.html
 touch bin/mkindex.sh
+touch bin/mkfeed.sh
 make
