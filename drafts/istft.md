@@ -8,7 +8,7 @@ a certain time. For example, it can be used to compensate for the diispation of 
 
 To know what frequencies are present in the signal mathematicians usually use the *Fourier transform*. 
 
-$$\hat{f}(\omega) = \int_{\infty}^{\infty} f(x) e^{-2\pi i}\,dx$$
+$$\hat{f}(\omega) = \int_{\infty}^{\infty} f(x) e^{-2\pi i}\, dx$$
 
 Or its discrete variant
 
@@ -19,8 +19,7 @@ But the *Fourier transform* only tells you what frequencies are present in the e
 ## STFT
 To know what frequencies are present in a short time frame, the signal is split into regions using
 a *window function* and then the Fourier transform is applied. 
-This transformation is called *short-time Fourier Transform*(STFT), and it produces a
-function of time and frequency called a spectrogram. 
+This transformation is called *short-time Fourier Transform*(STFT) and the tranform of a discrete signal is called STFT matrix. 
 
 $$M[k, l] = \frac{1}{L} \sum_{m=1}^K x_l[m] e^{-i 2 \pi m k / K},$$
 
@@ -36,6 +35,8 @@ Where:
 * $m$ is the time index since the start of the window
 * $w[m]$ is the window function
 
+Here is a python STFT implementation using numpy. Please note the padding the signal to the integer number of windows.
+
 ```py
 def stft(signal, nperseg, noverlap):
     window = np.hanning(nperseg)
@@ -49,11 +50,13 @@ def stft(signal, nperseg, noverlap):
 
 ## ISTFT
 The STFT is invertable, so the signal can be
-reconstructed from its spectrogram. This allows us to modify certain frequencies of the signal at a certain time window.
+reconstructed from its STFT matrix. This allows us to modify frequencies of the signal at a certain time window.
+But not every STFT matrix has a real corresponding signal. A naive implementation of the inverse STFT of a modified STFT matrix can result in discontinuity at the windows' borders.
+
+To avoid the discontinuity, ...
 
 TODO:
 
-* naive code..
 * peaks ..
 * estimation with LSM..
 * code ..
