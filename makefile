@@ -5,22 +5,22 @@ styles=$(wildcard *.css)
 misc=$(wildcard *.xml) $(wildcard *.xsl) $(wildcard *.js) $(wildcard static/*) robots.txt favicon.ico vendor/ 
 all:html/index.html.gz html/feed.xml.gz $(gzip)
 
-html/index.html:bin/mkindex.sh README $(pages) $(styles) $(misc) html
+html/index.html:bin/mkindex.sh README $(pages) $(styles) $(misc) | html
 	bash bin/mkindex.sh > $@
 	bash bin/mktags.sh
 	cp -rp $(styles) $(misc) html/
-html/feed.xml:bin/mkfeed.sh $(pages) html
+html/feed.xml:bin/mkfeed.sh $(pages) | html
 	bash bin/mkfeed.sh > $@
 
 html:
 	mkdir -p html
-html/%.html:posts/%.md bin/itex2MML html
+html/%.html:posts/%.md bin/itex2MML | html
 	lowdown -s --parse-math -mcss=style.css -thtml $<  | bash bin/proc.sh > $@
 	bash bin/lazyidx.sh $<
 	bash bin/lazyfeed.sh $<
-html/%.html.gz: html/%.html html
+html/%.html.gz: html/%.html | html
 	gzip -fk $<
-html/%.xml.gz: html/%.xml html
+html/%.xml.gz: html/%.xml | html
 	gzip -fk $<
 
 bin/itex2MML:
