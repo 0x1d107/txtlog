@@ -1,9 +1,11 @@
 md=$(wildcard posts/*.md)
 pages=$(patsubst posts/%.md,html/%.html,$(md))
+mdnotes=$(wildcard notes/*.md)
+notes=$(patsubst notes/%.md,html/notes/%.html,$(mdnotes))
 gzip=$(patsubst html/%.html,html/%.html.gz,$(pages))
 styles=$(wildcard *.css)
 misc=$(wildcard *.xml) $(wildcard *.xsl) $(wildcard *.js) $(wildcard static/*) robots.txt favicon.ico vendor/ 
-all:html/index.html.gz html/feed.xml.gz $(gzip)
+all:html/index.html.gz html/feed.xml.gz $(gzip) $(notes)
 
 html/index.html:bin/mkindex.sh README $(pages) $(styles) $(misc) | html
 	bash bin/mkindex.sh > $@
@@ -14,6 +16,10 @@ html/feed.xml:bin/mkfeed.sh $(pages) | html
 
 html:
 	mkdir -p html
+html/notes: html
+	mkdir -p $@
+html/notes/%.html: notes/%.md | html/notes
+	bash bin/autolink.sh $< | lowdown -s --parse-math -mcss=../style.css -thtml | bash bin/proc.sh > $@
 html/%.html:posts/%.md bin/itex2MML | html
 	lowdown -s --parse-math -mcss=style.css -thtml $<  | bash bin/proc.sh > $@
 	bash bin/lazyidx.sh $<
@@ -22,6 +28,7 @@ html/%.html.gz: html/%.html | html
 	gzip -fk $<
 html/%.xml.gz: html/%.xml | html
 	gzip -fk $<
+
 
 bin/itex2MML:
 	make -C bin/itex-src itex2MML
