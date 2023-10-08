@@ -16,7 +16,7 @@ html/feed.xml:bin/mkfeed.sh $(pages) | html
 
 html:
 	mkdir -p html
-html/notes: html
+html/notes: | html
 	mkdir -p $@
 html/notes/%.html: notes/%.md | html/notes
 	bash bin/autolink.sh $< | lowdown -s --parse-math -mcss=../style.css -thtml | bash bin/proc.sh > $@
