@@ -26,7 +26,7 @@ case $LINE in
         then
             STATE='pre'
 xml depyx $TMP|xml unesc| source-highlight -s $SRCLANG  -f xhtml-css|\
-    sed 's/\$/\&amp;#36;/g;s/\\/\&amp;#92;/g;s/\&lt;/\&amp;lt;/g'|xml pyx|sed '/^C/d'
+    sed 's/\&/\&amp;/g;s/\$/\&amp;#36;/g;s/\\/\&amp;#92;/g;'|xml pyx|sed '/^C/d'
             SRCLANG='txt'
             rm $TMP
             unset TMP
