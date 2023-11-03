@@ -19,7 +19,7 @@ html:
 html/notes: | html
 	mkdir -p $@
 html/notes/%.html: notes/%.md | html/notes
-	bash bin/autolink.sh $< | lowdown -s --parse-math -mcss=../style.css -mtitle=$< -thtml | bash bin/proc.sh > $@
+	bash bin/autolink.sh $< | lowdown -s --parse-math -mcss=../style.css -mtitle=$$(basename $<) -thtml | bash bin/proc.sh > $@
 html/%.html:posts/%.md bin/itex2MML | html
 	lowdown -s --parse-math -mcss=style.css -thtml $<  | bash bin/proc.sh > $@
 	bash bin/lazyidx.sh $<
