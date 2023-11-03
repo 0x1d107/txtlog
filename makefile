@@ -35,6 +35,9 @@ bin/itex2MML:
 	ln bin/itex-src/itex2MML bin/itex2MML
 
 publish: all
+	git add $(md) $(mdnotes) $(styles)
+	git commit -am "published"
+	git push
 	cp -rp $(styles) $(misc) html/
 	rsync -avzu --delete --progress --rsh='ssh -i ~/.ssh/vultr_id_ed25519' html/ root@vultr:/var/www/html/
 clean:
