@@ -19,6 +19,8 @@ case $LINE in
             STATE='code'
             TMP="$(mktemp /tmp/pyxiehilite.XXXXXX)"
             echo -n > $TMP 
+        else
+            STATE='inline'
         fi
         ;;
     ')code')
@@ -30,6 +32,10 @@ xml depyx $TMP|xml unesc| source-highlight -s $SRCLANG  -f xhtml-css|\
             SRCLANG='txt'
             rm $TMP
             unset TMP
+        elif [ "$STATE" = 'inline' ]
+        then
+            STATE=''
+            echo ')code'
         fi
         ;;
     ')pre')
@@ -45,6 +51,9 @@ xml depyx $TMP|xml unesc| source-highlight -s $SRCLANG  -f xhtml-css|\
             if [ "$STATE" = "code" ]
             then
                 echo "$LINE" >> $TMP
+            elif [ "$STATE" = "inline" ]
+            then
+                echo "$LINE" | sed 's/\&/\&amp;/g;s/\$/\&#36;/g;s/\\\\/\&#92;/g;'
             fi
         ;;
 

@@ -9,6 +9,7 @@ package names accordingly.
 For userland utilities install `wireguard-tools` package. The package provides `wg` utility for
 configuration of wireguard interfaces and `wg-quick` bash script for easily bringing up the
 interface. The script also sets up DNS resolver using `openresolv`.
+
 ```
 anonyamous@server$ sudo apt install wireguard-tools
 ```
