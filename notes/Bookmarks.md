@@ -3,7 +3,6 @@
 - [University](https://drive.google.com/drive/folders/1ZInRVaDnP6G3HFFpbaH0DlUC96zOF-wM) -- My Google Drive directory for the university stuff
 - https://wiki.gentoo.org/wiki/SELinux/Tutorials -- SELinux tutorials
 - https://www.bigocheatsheet.com/ -- Big O cheatsheet
-- https://graphics.stanford.edu/~seander/bithacks.html
 - https://en.cppreference.com/w/cpp/links/libs -- CPP libraries
 - https://www.codeabbey.com/ -- another place to practice algos
 - https://wiki.servarr.com/ -- Self-hosted media center software wiki

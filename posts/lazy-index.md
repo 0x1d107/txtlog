@@ -12,6 +12,7 @@ When each markdown file is processed, `lazyidx.sh` script generates file that co
 row of index.html. At the end, all index entries are concatenated in the reverse order of file
 names. These "row files" are named in the format `$date.$html.idx.html`, so we are effectively
 sorting by date. 
+$e^x$
 
 `lazyidx.sh` also generates directories for each tag, where the script symlinks the "row file".
 So generation of indices is a pretty simple task afterwards.
