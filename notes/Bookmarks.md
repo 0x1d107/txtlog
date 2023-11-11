@@ -15,3 +15,5 @@
 - https://wiki.osdev.org/Expanded_Main_Page -- Creating your own operating system
 - https://roadmap.sh/computer-science -- CS curriculum roadmap
 - https://learnxinyminutes.com/ -- Quick programming language tutorials
+- https://oilandfish.net -- Privacy and anonymity guide. Also has many tutorials on how to set up a
+censorship-resistant VPN server.
