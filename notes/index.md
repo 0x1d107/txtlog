@@ -13,3 +13,7 @@ In [Bookmarks.md] section I'll categorize links that I find interesting. Some of
 noremap <leader>gf :hide e <cfile><cr>
 noremap <leader><space> wbi[<esc>ea.md]<esc>3b
 ```
+
+## How did I solve that again?
+- How to install [texlive.md] in voidlinux to build my thesis
+
