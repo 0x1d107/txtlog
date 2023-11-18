@@ -16,3 +16,6 @@
 - https://learnxinyminutes.com/ -- Quick programming language tutorials
 - https://oilandfish.net -- Privacy and anonymity guide. Also has many tutorials on how to set up a
 censorship-resistant VPN server.
+
+## See also
+- [Bookmarklets.md] -- Some of the bookmaklets that I made.
