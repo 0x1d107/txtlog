@@ -2,6 +2,12 @@
 IFS=''
 STATE=""
 SRCLANG="txt"
+if which xmlstarlet 1>/dev/null 2>/dev/null
+then
+    function xml {
+        xmlstarlet $@
+    }
+fi
 while read -r LINE
 do
 case $STATE in
