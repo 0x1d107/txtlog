@@ -4,6 +4,11 @@ FEED_FILE="0x1d107.xml"
 TITLE="0x1d107's microblog posts"
 LINK="https://0x1d107.xyz/$FEED_FILE"
 POST_LIMIT=50
+export XML=xml
+if which xmlstarlet 1>/dev/null 2>/dev/null
+then
+    export XML=xmlstarlet
+fi
 if [ -w "$1" ]
 then
     post="$1"
@@ -27,7 +32,7 @@ fi
     </channel>
 </rss>
 TEMPLATE
-itemc=$(xml sel -t -v 'count(/rss/channel/item)' $FEED_FILE)
+itemc=$($XML sel -t -v 'count(/rss/channel/item)' $FEED_FILE)
 
 declare -A meta
 meta[pubDate]="$(date -Ru)"
@@ -51,15 +56,15 @@ done
 
 if [[ $itemc -eq 0 ]]; 
 then
-    xml ed -L -s "/rss/channel" -t elem -n item \
-           -s '$prev' -t elem -n description -v "$(xml esc <$post)"\
+    $XML ed -L -s "/rss/channel" -t elem -n item \
+           -s '$prev' -t elem -n description -v "$($XML esc <$post)"\
            "${XMLARGS[@]}"\
         $FEED_FILE
 else
-    xml ed -L -i "/rss/channel/item[1]" -t elem -n item\
-           -s '$prev' -t elem -n description -v "$(xml esc <$post)"\
+    $XML ed -L -i "/rss/channel/item[1]" -t elem -n item\
+           -s '$prev' -t elem -n description -v "$($XML esc <$post)"\
            "${XMLARGS[@]}"\
         $FEED_FILE
 fi
-xml ed -L -d "/rss/channel/item[position()>$POST_LIMIT]" $FEED_FILE
+$XML ed -L -d "/rss/channel/item[position()>$POST_LIMIT]" $FEED_FILE
 rm $post
