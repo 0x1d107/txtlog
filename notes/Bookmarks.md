@@ -1,21 +1,30 @@
 # Bookmarks
 
-- [University](https://drive.google.com/drive/folders/1ZInRVaDnP6G3HFFpbaH0DlUC96zOF-wM) -- My Google Drive directory for the university stuff
+## Linux / Sysadmin
 - https://wiki.gentoo.org/wiki/SELinux/Tutorials -- SELinux tutorials
-- https://www.bigocheatsheet.com/ -- Big O cheatsheet
-- https://en.cppreference.com/w/cpp/links/libs -- CPP libraries
-- https://www.codeabbey.com/ -- another place to practice algos
-- https://wiki.servarr.com/ -- Self-hosted media center software wiki
-- https://cs3110.github.io/textbook/cover.html -- OCaml course
-- https://www.redblobgames.com/pathfinding/a-star/introduction.html -- A* pathfinding
-- https://codeberg.org/teaserbot-labs/delightful -- software projects
-- https://www.brennan.id.au/20-Shared_Address_Book_LDAP.html -- LDAP tutorial
 - https://github.com/pirate/wireguard-docs -- wireguard docs
-- https://wiki.osdev.org/Expanded_Main_Page -- Creating your own operating system
-- https://roadmap.sh/computer-science -- CS curriculum roadmap
+- https://www.brennan.id.au/20-Shared_Address_Book_LDAP.html -- LDAP tutorial
+- https://wiki.servarr.com/ -- Self-hosted media center software wiki
+- https://oilandfish.net -- Privacy and anonymity guide. 
+Also has many tutorials on how to set up a censorship-resistant VPN server.
+- https://tldp.org/HOWTO/HOWTO-INDEX/howtos.html -- The Linux Documentation Project HOWTOs
+- https://tldp.org/guides.html -- Guides
+
+## Software dev
+- https://en.cppreference.com/w/cpp/links/libs -- CPP libraries
+- https://codeberg.org/teaserbot-labs/delightful -- software projects
 - https://learnxinyminutes.com/ -- Quick programming language tutorials
-- https://oilandfish.net -- Privacy and anonymity guide. Also has many tutorials on how to set up a
-censorship-resistant VPN server.
+- https://wiki.osdev.org/Expanded_Main_Page -- Creating your own operating system
+- https://cs3110.github.io/textbook/cover.html -- OCaml course
+
+## CS / Algos
+- https://www.bigocheatsheet.com/ -- Big O cheatsheet
+- https://www.codeabbey.com/ -- another place to practice algos
+- https://www.redblobgames.com/pathfinding/a-star/introduction.html -- A* pathfinding
+- https://roadmap.sh/computer-science -- CS curriculum roadmap
+
+## Misc
+- [University](https://drive.google.com/drive/folders/1ZInRVaDnP6G3HFFpbaH0DlUC96zOF-wM) -- My Google Drive directory for the university stuff
 
 ## See also
 - [Bookmarklets.md] -- Some of the bookmaklets that I made.
