@@ -34,6 +34,8 @@ bin/itex2MML:
 	make -C bin/itex-src itex2MML
 	ln bin/itex-src/itex2MML bin/itex2MML
 
+open:all
+	xdg-open html/index.html
 publish: all
 	git add $(md) $(mdnotes) $(styles)
 	-git commit -am "published"
@@ -42,4 +44,4 @@ publish: all
 	rsync -avzu --delete --progress --rsh='ssh -i ~/.ssh/vultr_id_ed25519' html/ root@vultr:/var/www/html/
 clean:
 	rm -rvf html lazyfeed
-.PHONY: clean publish
+.PHONY: clean publish open
