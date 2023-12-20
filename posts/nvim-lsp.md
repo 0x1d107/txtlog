@@ -1,6 +1,6 @@
 title: Configuring LSP in NeoVim
 date: 2023-04-05
-tags: vim
+tags: cfg
 
 # Configuirng Language Server Completion in NeoVim
 In this tutorial we're going to configure autocompletion in NeoVim, using Language Server Protocol.
