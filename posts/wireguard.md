@@ -1,6 +1,6 @@
 title: Wireguard VPN setup
 date: 2023-02-15
-tags: vpn,cfg
+tags: cfg
 
 # Wireguard VPN setup
 Here and later I'll be using debian names for packages. If you use other distributions, adapt the
