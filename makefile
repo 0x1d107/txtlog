@@ -10,7 +10,7 @@ all:html/index.html.gz html/feed.xml.gz $(gzip) $(notes)
 html/index.html:bin/mkindex.sh README $(pages) $(styles) $(misc) | html
 	bash bin/mkindex.sh > $@
 	bash bin/mktags.sh
-	cp -ua $(styles) $(misc) html/
+	cp -a $(styles) $(misc) html/
 html/feed.xml:bin/mkfeed.sh $(pages) | html
 	bash bin/mkfeed.sh > $@
 
@@ -35,12 +35,13 @@ bin/itex2MML:
 	ln bin/itex-src/itex2MML bin/itex2MML
 
 open:all
-	xdg-open html/index.html
+	-xdg-open html/index.html
+	-open -a Safari html/index.html
 publish: all
 	git add $(md) $(mdnotes) $(styles)
 	-git commit -am "published"
 	git push
-	cp -ua $(styles) $(misc) html/
+	cp -a $(styles) $(misc) html/
 	rsync -avzu --delete --progress --rsh='ssh -i ~/.ssh/vultr_id_ed25519' html/ root@vultr:/var/www/html/
 clean:
 	rm -rvf html lazyfeed
