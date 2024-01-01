@@ -4,7 +4,7 @@ TITLE="Blog feed"
 md="$(basename $1)"
 html=${md%.md}.html
 xdate=$(lowdown -Xdate $1)
-if date --date="$1" > /dev/null 2> /dev/null
+if date --date="$xdate" > /dev/null 2> /dev/null
 then
 	pubdate=$(date --date="$xdate" -Ru)
 else
