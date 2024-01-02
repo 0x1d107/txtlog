@@ -36,8 +36,10 @@ itemc=$($XML sel -t -v 'count(/rss/channel/item)' $FEED_FILE)
 function xmltag {
 	echo "-s '\$prev/..' -t elem -n $1 -v \"$2\""
 }
-XMLARGS="$(xmltag pubDate "$(date -Ru)") $(xmltag guid $(uuidgen))
+XMLARGS="$(xmltag pubDate \"$(date -Ru)\") $(xmltag guid $(uuidgen))"
 #TODO!!
+echo $XMLARGS
+exit 1 
 declare -A meta
 meta[pubDate]="$(date -Ru)"
 meta[guid]="$(uuidgen)"
