@@ -15,7 +15,8 @@ them.
 - Python
 - C
 - C++ (a bit)
-- Rust ( Learning )
+- OCaml (want to learn)
+- Rust (slowly learning)
 - Java/Kotlin (a bit, for android development)
 - Esolangs ;) 
 

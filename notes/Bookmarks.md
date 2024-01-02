@@ -9,6 +9,7 @@
 Also has many tutorials on how to set up a censorship-resistant VPN server.
 - https://tldp.org/HOWTO/HOWTO-INDEX/howtos.html -- The Linux Documentation Project HOWTOs
 - https://tldp.org/guides.html -- Guides
+- https://awesome-selfhosted.net -- List of software to selfhost here
 
 ## Software dev
 - https://en.cppreference.com/w/cpp/links/libs -- CPP libraries
