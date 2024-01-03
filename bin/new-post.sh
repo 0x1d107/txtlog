@@ -2,7 +2,7 @@
 TITLE="$*"
 SLUG=$(echo -n "$TITLE"|tr '[:upper:] ' '[:lower:]-')
 mkdir -p drafts
-cat > drafts/$SLUG.md <<POST
+cat > $PWD/drafts/$SLUG.md <<POST
 title: $TITLE
 date: $(date +"%Y-%m-%d")
 tags:
@@ -10,4 +10,4 @@ tags:
 # $TITLE
 
 POST
-$EDITOR drafts/$SLUG.md
+${EDITOR:-vim} $PWD/drafts/$SLUG.md

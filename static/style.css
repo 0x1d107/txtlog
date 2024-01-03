@@ -6,6 +6,8 @@ body{
   background: black;
   font-family: sans-serif;
   padding:2em;
+  max-width: 900px;
+  margin: 1em auto;
 }
 a{
   color:#01d107;
