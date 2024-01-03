@@ -36,41 +36,34 @@ itemc=$($XML sel -t -v 'count(/rss/channel/item)' $FEED_FILE)
 function xmltag {
 	echo "-s '\$prev/..' -t elem -n $1 -v \"$2\""
 }
-XMLARGS="$(xmltag pubDate \"$(date -Ru)\") $(xmltag guid $(uuidgen))"
+XMLARGS="$(xmltag pubDate "$(date -Ru)") $(xmltag guid $(uuidgen))"
 #TODO!!
-echo $XMLARGS
-exit 1 
-declare -A meta
-meta[pubDate]="$(date -Ru)"
-meta[guid]="$(uuidgen)"
 
 post_title="$(grep -xm1 '# .\+' $post|cut -b3-)"
 if [ -n "$post_title" ]; then
-    meta[title]="$post_title"
+	XMLARGS="$XMLARGS $(xmltag title "$post_title")"
 fi
 post_link="$(grep -xm1 '=> .\+' $post|cut -b4-)"
 if [ -n "$post_link" ]; then
-    meta[link]="$post_link"
+	XMLARGS="$XMLARGS $(xmltag link "$post_link")"
 fi
 sed -Ei '' '/^=> .+|^# .+/d' $post
 
-XMLARGS=()
-for key in ${!meta[@]}
-do
-    XMLARGS+=( -s '$prev/..' -t elem -n "$key" -v "${meta[$key]}" )
-done
-
 if [[ $itemc -eq 0 ]]; 
 then
-    $XML ed -L -s "/rss/channel" -t elem -n item \
-           -s '$prev' -t elem -n description -v "$($XML esc <$post)"\
-           "${XMLARGS[@]}"\
+bash <<EOF
+    $XML ed -L -s "/rss/channel" -t elem -n item \\
+           -s '$prev' -t elem -n description -v "\$($XML esc <$post)"\\
+           ${XMLARGS}\
         $FEED_FILE
+EOF
 else
-    $XML ed -L -i "/rss/channel/item[1]" -t elem -n item\
-           -s '$prev' -t elem -n description -v "$($XML esc <$post)"\
-           "${XMLARGS[@]}"\
+bash <<EOF
+    $XML ed -L -i "/rss/channel/item[1]" -t elem -n item\\
+           -s '\$prev' -t elem -n description -v "\$($XML esc <$post)"\\
+           ${XMLARGS}\
         $FEED_FILE
+EOF
 fi
 $XML ed -L -d "/rss/channel/item[position()>$POST_LIMIT]" $FEED_FILE
 rm $post
