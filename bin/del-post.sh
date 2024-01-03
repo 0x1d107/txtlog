@@ -1,5 +1,6 @@
 #!/bin/bash
 
+cd $PWD
 md=$(basename $1)
 html=${md%.md}.html
 rm -f $1 html/$html lazyfeed/*.$html.idx.html lazyfeed/*.$html.item.xml
