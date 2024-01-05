@@ -14,6 +14,3 @@ noremap <leader>gf :hide e <cfile><cr>
 noremap <leader><space> wbi[<esc>ea.md]<esc>3b
 ```
 
-## How did I do that again?
-- How to install [texlive.md] in voidlinux to build my thesis
-
