@@ -1,4 +1,4 @@
-title: Bash Nex Protocol Client
+title: Bare-bones Nex Protocol Client written in Bash
 date: 2023-06-17
 tags: projects
 
