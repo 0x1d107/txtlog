@@ -1,12 +1,13 @@
 #!/bin/bash
 
 cd $PWD
+echo deleting post $1
 md=$(basename $1)
 html=${md%.md}.html
-rm -f $1 html/$html lazyfeed/*.$html.idx.html lazyfeed/*.$html.item.xml
+rm -vf $1 html/$html lazyfeed/*.$html.idx.html lazyfeed/*.$html.item.xml
 find -L lazyfeed/tags -type l -delete
 find lazyfeed/tags -type d -empty -delete
-rm -f html/tag-*.html
-touch bin/mkindex.sh
-touch bin/mkfeed.sh
+rm -vf html/tag-*.html
+bin/mkindex.sh > html/index.html
+bin/mkfeed.sh > html/feed.xml
 make

@@ -1,3 +1,5 @@
 #!/bin/bash
-ln -fv drafts/*.md posts/
+cd posts
+ln -fsv ../drafts/*.md .
+cd ..
 make

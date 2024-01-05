@@ -1,4 +1,4 @@
-# List of packages to build my thesis
+# List of texlive packages to build my thesis
 
 ## Voidlinux
 ```
