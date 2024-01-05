@@ -3,7 +3,7 @@ date: 2023-06-17
 tags: projects
 
 # Bare-bones Nex Protocol Client written in Bash
-> [Nex](https://nex.nightfall.city/nex.txt) is a simple internet protocol designed for distributed
+> [Nex](https://nightfall.city/nex/info/specification.txt) is a simple internet protocol designed for distributed
 document retrieval. It's inspired by gopher and gemini.
  
 Nex is like a cross between gemini and gopher. To get a content of a nex page user sends a selector
@@ -18,6 +18,8 @@ echo '/' | nc nex.nightfall.city 1900
 With the protocol as simple as this, there aren't many clients for it. So, I've hacked together a
 bare-bones browser in bash, called [nexus.sh](scripts/nexus.sh). User can follow links by typing their number in the
 `select` prompt.
+
+There are [other nex browsers](https://nightfall.city/nex/info/browsers/) out there.
 
 ```
 => nex://nex.nightfall.city/ <=
