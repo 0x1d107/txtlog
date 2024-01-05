@@ -10,4 +10,5 @@ find lazyfeed/tags -type d -empty -delete
 rm -vf html/tag-*.html
 bin/mkindex.sh > html/index.html
 bin/mkfeed.sh > html/feed.xml
+bin/mktags.sh
 make
