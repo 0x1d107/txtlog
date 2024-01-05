@@ -35,7 +35,7 @@ Where:
 * $m$ is the time index since the start of the window
 * $w[m]$ is the window function
 
-Here is a python STFT implementation using numpy. Please note the padding the signal to the integer number of windows.
+Here is a python STFT implementation using numpy. Please note the padding the signal to the nearest integer number of windows.
 
 ```py
 def stft(signal, nperseg, noverlap):
