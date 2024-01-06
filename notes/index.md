@@ -7,6 +7,11 @@ my occasional notes. These notes are not chronologically ordered. They'll still 
 In [Bookmarks.md] section I'll categorize links that I find interesting. Some of them appeared in my
 [microblog](https://0x1d107.xyz/0x1d107.xml)
 
+## Sections
+
+- [Bookmarks.md]
+- [Projects.md]
+
 ## Vim keybindings
 
 ```vim
