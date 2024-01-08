@@ -1,4 +1,4 @@
-title: baïkal CalDav Server
+title: baikal CalDav Server
 date: 2024-01-08
 tags: cfg
 
