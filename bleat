@@ -16,7 +16,7 @@ else
     post=$(mktemp post.XXXXXX)
 fi
 #Download the latest version
-curl -L "$LINK" > $FEED_FILE
+[ -s "$FEED_FILE" ] && curl -RL "$LINK" -o "$FEED_FILE" -z "$FEED_FILE" || curl -RL "$LINK" -o "$FEED_FILE"
 $EDITOR $post
 if [ ! -s $post ] ;
 then 
