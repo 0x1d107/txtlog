@@ -2,33 +2,33 @@ title: Wireguard VPN setup
 date: 2023-02-15
 tags: cfg
 
-# Wireguard VPN setup
-Here and later I'll be using debian names for packages. If you use other distributions, adapt the
+# WireGuard VPN setup
+Here and later, I'll be using Debian names for packages. If you use other distributions, adapt the
 package names accordingly.
-## Wireguard setup
-For userland utilities install `wireguard-tools` package. The package provides `wg` utility for
-configuration of wireguard interfaces and `wg-quick` bash script for easily bringing up the
+## WireGuard setup
+For user land utilities, install the `wireguard-tools` package. The package provides `wg` utility for
+configuration of WireGuard interfaces and a `wg-quick` bash script for easily bringing up the
 interface. The script also sets up DNS resolver using `openresolv`.
 
 ```
 anonyamous@server$ sudo apt install wireguard-tools
 ```
 
-First, we need to generate keys for VPN server. For security set umask to 0077 to restrict other
+First, we need to generate keys for the VPN server. For security, set umask to 0077 to restrict other
 users' access to keys.
 
 ```
 anonyamous@server$ umask 0077
 ```
 
-Then, we generate the server private key and derive the public key.
+Then, we generate the server's private key and derive the public key.
 
 ```
 anonyamous@server$ wg genkey > private_key
 anonyamous@server$ wg pubkey < private_key > public_key
 ```
 
-Now we create wireguard interface configuration file `server.conf`.
+Now, we create the WireGuard interface configuration file `server.conf`.
 
 ```ini
 # Server configuration
@@ -38,14 +38,14 @@ ListenPort = 51820    # Wireguard listening port
 PrivateKey = <contents of private_key file>
 ```
 
-Now back at the client we also need to generate a pair of keys.
+Now, back at the client, we also need to generate a pair of keys.
 
 ```
 anonyamous@client$ wg genkey > client_private_key
 anonyamous@client$ wg pubkey < client_private_key > client_public_key
 ```
 
-And create configuration file `client.conf` similar to the one on the server.
+And create a configuration file `client.conf` similar to the one on the server.
 
 ```ini
 # Client configuration
@@ -56,9 +56,9 @@ PrivateKey = <contents of client_private_key file>
 ```
 
 Now let's get the server and the client to know each other: add `[Peer]` sections with each other's
-public keys. Server should have *exposed static ip address* for client to connect. In `AllowedIPs`
-field you should specify what subnet is going to be routed to the server. 
-If you want expose the client behind NAT to the VPN subnet, specify seconds between keep-alive packets in
+public keys. The server should have *exposed a static IP address* for the client to connect to. In `AllowedIPs`
+field, you should specify what subnet is going to be routed to the server. 
+If you want to expose the client behind NAT to the VPN subnet, specify seconds between keep-alive packets in
 `PersistentKeepalive` field.
 
 ```ini
@@ -90,14 +90,14 @@ AllowedIPs = 10.0.0.2/32 # Only traffic to 10.0.0.2 will be routed to the client
 ```
 
 ## Persistence
-To bring up the wireguard interface we can use `wg-quick` script that comes with 
-wireguard-tools. By default `wg-quick` searches for configuration files in `/etc/wireguard/`.
-The name of the config file minus `.conf` extension will be the name of the wireguard interface.
+To bring up the WireGuard interface, we can use the `wg-quick` script that comes with
+wireguard-tools. By default, `wg-quick` searches for configuration files in `/etc/wireguard/`.
+The name of the config file without the `.conf` extension will be the name of the WireGuard interface.
 
 Copy the config files to `/etc/wireguard/` and bring the interface up.
 
 *NB*: If you configured to route all traffic to the server, configure firewall rules *before* enabling
-the wireguard inteface on the client. Use `wg-quick down wg0` to bring down the interface.
+the WireGuard interface on the client. Use `wg-quick down wg0` to bring down the interface.
 
 ```
 # On the client
@@ -108,7 +108,7 @@ anonyamous@server$ sudo cp server.conf /etc/wireguard/wg0.conf
 anonyamous@server$ sudo wg-quick up wg0
 ```
 
-On the server we probably want the interface to be brought up on boot. On debian, `wireguard-tools`
+On the server, we probably want the interface to be brought up on boot. On Debian, `wireguard-tools`
 package has a systemd service file for wg-quick. Interface is specified in the instance name of the
 service (this is the string between the first "@" character and the type suffix).
 
@@ -117,19 +117,19 @@ anonyamous@server$ sudo systemctl enable --now wg-quick@wg0.service
 ```
 
 ## Firewall rules (UFW)
-Debian cloud image I use comes with UFW preinstalled. Otherwise, it can be installed with
+The Debian cloud image I use comes with UFW preinstalled. Otherwise, it can be installed with
 
 ```
 anonyamous@server$ sudo apt install ufw
 ```
 
-First we need to allow udp connections on our wireguard port.
+First, we need to allow UDP connections on our WireGuard port.
 
 ```
 anonyamous@server$ sudo ufw allow 51820/udp
 ```
 
-Next backup and edit `/etc/ufw/before.rules` to allow forwarding traffic from/to wireguard interface.
+Next, backup and edit `/etc/ufw/before.rules` to allow forwarding traffic from or to the WireGuard interface.
 Find `*filter` chain and add these rules after comment `# End required lines`.
 
 ```
@@ -150,7 +150,7 @@ Reload the configuration
 anonyamous@server$ sudo sysctl -p
 ```
 
-To allow ip-forwarding in ufw uncomment in `/etc/ufw/sysctl.conf`
+To allow forwarding in UFW, uncomment in `/etc/ufw/sysctl.conf`
 
 ```
 net/ipv4/ip_forward=1
@@ -158,7 +158,7 @@ net/ipv6/conf/default/forwarding=1
 net/ipv6/conf/all/forwarding=1
 ```
 
-To make the forwarded traffic look like it was sent from the server add a MASRQUERADE rule to NAT
+To make the forwarded traffic look like it was sent from the server, add a MASQUERADE rule to NAT
 chain. At the end of `/etc/ufw/before.rules` append 
 
 ```
@@ -221,15 +221,15 @@ anonyamous@server$ sudo diff -c8 /etc/ufw/before.rules.20230125_150929 /etc/ufw/
 + COMMIT
 ```
 
-Restart ufw to apply changes
+Restart UFW to apply the changes.
 
 ```
 anonyamous@server$ sudo systemctl restart ufw
 ```
 
 ## SOCKS5 proxy
-For socks proxy I use dante. Edit `/etc/danted.conf` and
-set internal and exernal ip addresses.
+For socks proxy, I use Dante. Edit `/etc/danted.conf` and
+set internal and external IP addresses.
 
 ```
 external: <ip address here>
@@ -248,12 +248,13 @@ socks pass{
 ```
 
 ## Systemd strikes again
-There's still a problem with service starting order. Dante should start after wg-quick
+There's still a problem with the service starting order. Dante should start after wg-quick
 brings up the interface. 
-To fix it run `systemctl edit danted`
+To fix it, run `systemctl edit danted`
 
 ```ini
 [Unit]
 Requires=wg-quick@wg0.service
 After=wg-quick@wg0.service
 ```
+
