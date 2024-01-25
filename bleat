@@ -36,7 +36,8 @@ itemc=$($XML sel -t -v 'count(/rss/channel/item)' $FEED_FILE)
 function xmltag {
 	echo "-s '\$prev/..' -t elem -n $1 -v \"$2\""
 }
-XMLARGS="$(xmltag pubDate "$(date -Ru)") $(xmltag guid $(uuidgen))"
+#XMLARGS="$(xmltag pubDate "$(date -Ru)") $(xmltag guid $(uuidgen))"
+XMLARGS="-s '\$prev/..' -t elem -n guid -v $(uuidgen) -s '\$prev' -t attr -n isPermaLink -v false -s '\$prev/../..' -t elem -n pubDate -v \"$(date -Ru)\""
 #TODO!!
 
 post_title="$(grep -xm1 '# .\+' $post|cut -b3-)"
@@ -47,21 +48,20 @@ post_link="$(grep -xm1 '=> .\+' $post|cut -b4-)"
 if [ -n "$post_link" ]; then
 	XMLARGS="$XMLARGS $(xmltag link "$post_link")"
 fi
-sed -Ei '' '/^=> .+|^# .+/d' $post
 
 if [[ $itemc -eq 0 ]]; 
 then
 bash <<EOF
     $XML ed -L -s "/rss/channel" -t elem -n item \\
-           -s '$prev' -t elem -n description -v "\$($XML esc <$post)"\\
-           ${XMLARGS}\
+           -s '\$prev' -t elem -n description -v "\$(sed -E '/^=> .+|^# .+/d' $post|$XML esc)" \\
+           ${XMLARGS} \
         $FEED_FILE
 EOF
 else
 bash <<EOF
-    $XML ed -L -i "/rss/channel/item[1]" -t elem -n item\\
-           -s '\$prev' -t elem -n description -v "\$($XML esc <$post)"\\
-           ${XMLARGS}\
+    $XML ed -L -i "/rss/channel/item[1]" -t elem -n item \\
+           -s '\$prev' -t elem -n description -v "\$(sed -E '/^=> .+|^# .+/d' $post|$XML esc )" \\
+           ${XMLARGS} \
         $FEED_FILE
 EOF
 fi
