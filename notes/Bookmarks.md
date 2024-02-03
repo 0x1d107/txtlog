@@ -28,10 +28,6 @@ Also has many tutorials on how to set up a censorship-resistant VPN server.
 - [University](https://drive.google.com/drive/folders/1ZInRVaDnP6G3HFFpbaH0DlUC96zOF-wM) -- My Google Drive directory for the university stuff
 
 ## See also
-<<<<<<< Updated upstream
 - [Bookmarklets.md] -- Some of the bookmaklets that I made.
 - [Neowiki](https://neowiki.tiddlyhost.com) -- Private wiki, 
 powered by [Feather Wiki](https://feather.wiki/)
-=======
-- [Bookmarklets.md] -- Some of the bookmarklets that I made.
->>>>>>> Stashed changes
