@@ -9,7 +9,7 @@
 Also has many tutorials on how to set up a censorship-resistant VPN server.
 - https://tldp.org/HOWTO/HOWTO-INDEX/howtos.html -- The Linux Documentation Project HOWTOs
 - https://tldp.org/guides.html -- Guides
-- https://awesome-selfhosted.net -- List of software to selfhost here
+- https://awesome-selfhosted.net -- List of software to self-host here
 
 ## Software dev
 - https://en.cppreference.com/w/cpp/links/libs -- CPP libraries
@@ -19,15 +19,19 @@ Also has many tutorials on how to set up a censorship-resistant VPN server.
 - https://cs3110.github.io/textbook/cover.html -- OCaml course
 
 ## CS / Algos
-- https://www.bigocheatsheet.com/ -- Big O cheatsheet
-- https://www.codeabbey.com/ -- another place to practice algos
-- https://www.redblobgames.com/pathfinding/a-star/introduction.html -- A* pathfinding
+- https://www.bigocheatsheet.com/ -- Big O cheat-sheet
+- https://www.codeabbey.com/ -- another place to practice competitive programming problems
+- https://www.redblobgames.com/pathfinding/a-star/introduction.html -- A* path-finding
 - https://roadmap.sh/computer-science -- CS curriculum roadmap
 
 ## Misc
 - [University](https://drive.google.com/drive/folders/1ZInRVaDnP6G3HFFpbaH0DlUC96zOF-wM) -- My Google Drive directory for the university stuff
 
 ## See also
+<<<<<<< Updated upstream
 - [Bookmarklets.md] -- Some of the bookmaklets that I made.
 - [Neowiki](https://neowiki.tiddlyhost.com) -- Private wiki, 
 powered by [Feather Wiki](https://feather.wiki/)
+=======
+- [Bookmarklets.md] -- Some of the bookmarklets that I made.
+>>>>>>> Stashed changes
