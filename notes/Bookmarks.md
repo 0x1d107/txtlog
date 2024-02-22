@@ -23,6 +23,7 @@ Also has many tutorials on how to set up a censorship-resistant VPN server.
 - https://www.codeabbey.com/ -- another place to practice competitive programming problems
 - https://www.redblobgames.com/pathfinding/a-star/introduction.html -- A* path-finding
 - https://roadmap.sh/computer-science -- CS curriculum roadmap
+- https://neetcode.io -- Practice Leetcode problems for interview
 
 ## Misc
 - [University](https://drive.google.com/drive/folders/1ZInRVaDnP6G3HFFpbaH0DlUC96zOF-wM) -- My Google Drive directory for the university stuff
