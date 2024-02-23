@@ -25,10 +25,13 @@ Also has many tutorials on how to set up a censorship-resistant VPN server.
 - https://roadmap.sh/computer-science -- CS curriculum roadmap
 - https://neetcode.io -- Practice Leetcode problems for interview
 
+## Other People's bookmarks
+- https://www.marginalia.nu/links/bookmarks/
+- https://links.bouncepaw.com/
+
 ## Misc
 - [University](https://drive.google.com/drive/folders/1ZInRVaDnP6G3HFFpbaH0DlUC96zOF-wM) -- My Google Drive directory for the university stuff
 
 ## See also
-- [Bookmarklets.md] -- Some of the bookmaklets that I made.
 - [Neowiki](https://neowiki.tiddlyhost.com) -- Private wiki, 
 powered by [Feather Wiki](https://feather.wiki/)
