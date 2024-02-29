@@ -16,6 +16,6 @@ In [Bookmarks.md] section I'll categorize links that I find interesting. Some of
 
 ```vim
 noremap <leader>gf :hide e <cfile><cr>
-noremap <leader><space> wbi[<esc>ea.md]<esc>3b
+noremap <leader><space> ciw[.md]<esc>3hP
 ```
 
