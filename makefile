@@ -38,6 +38,7 @@ open:all
 	-xdg-open html/index.html
 	-open -a Safari html/index.html
 publish: all
+	git checkout master
 	git add $(md) $(mdnotes) $(styles)
 	-git commit -am "published"
 	git push
