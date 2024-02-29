@@ -37,8 +37,10 @@ bin/itex2MML:
 open:all
 	-xdg-open html/index.html
 	-open -a Safari html/index.html
-publish: all
+publish: 
+	bash bin/unlink-drafts.sh
 	git checkout master
+	make all
 	git add $(md) $(mdnotes) $(styles)
 	-git commit -am "published"
 	git push
