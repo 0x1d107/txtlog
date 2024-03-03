@@ -1,5 +1,4 @@
 html
-vendor
 lazyfeed
 drafts/*.html
 drafts/*.css
