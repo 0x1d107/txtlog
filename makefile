@@ -1,11 +1,17 @@
 md=$(wildcard posts/*.md)
+draft_md=$(wildcard drafts/*.md)
+draft_pages=$(patsubst drafts/%.md,drafts/%.html,$(draft_md))
 pages=$(patsubst posts/%.md,html/%.html,$(md))
 mdnotes=$(wildcard notes/*.md)
 notes=$(patsubst notes/%.md,html/notes/%.html,$(mdnotes))
 gzip=$(patsubst html/%.html,html/%.html.gz,$(pages))
 styles=$(wildcard *.css)
-misc=$(wildcard *.xml) $(wildcard *.xsl) $(wildcard *.js) $(wildcard static/*) robots.txt favicon.ico vendor/ 
+misc=$(wildcard *.xml) $(wildcard *.xsl) $(wildcard *.js) $(wildcard static/*) robots.txt favicon.ico
 all:html/index.html.gz html/feed.xml.gz $(gzip) $(notes)
+
+drafts:	$(draft_pages)
+drafts/%.html:drafts/%.md bin/itex2MML
+	lowdown -s --parse-math -mcss=../static/style.css -thtml $<  | bash bin/proc.sh > $@
 
 html/index.html:bin/mkindex.sh README $(pages) $(styles) $(misc) | html
 	bash bin/mkindex.sh > $@
@@ -48,4 +54,4 @@ publish:
 	rsync -avzu --delete --progress --rsh='ssh -i ~/.ssh/vultr_id_ed25519' html/ root@vultr:/var/www/html/
 clean:
 	rm -rvf html lazyfeed
-.PHONY: clean publish open
+.PHONY: clean publish open drafts
