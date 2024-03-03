@@ -7,9 +7,8 @@ notes=$(patsubst notes/%.md,html/notes/%.html,$(mdnotes))
 gzip=$(patsubst html/%.html,html/%.html.gz,$(pages))
 styles=$(wildcard *.css)
 misc=$(wildcard *.xml) $(wildcard *.xsl) $(wildcard *.js) $(wildcard static/*) robots.txt favicon.ico
-all:html/index.html.gz html/feed.xml.gz $(gzip) $(notes)
+all:html/index.html.gz html/feed.xml.gz $(gzip) $(notes) $(draft_pages)
 
-drafts:	$(draft_pages)
 drafts/%.html:drafts/%.md bin/itex2MML
 	lowdown -s --parse-math -mcss=../static/style.css -thtml $<  | bash bin/proc.sh > $@
 
@@ -53,5 +52,5 @@ publish:
 	cp -a $(styles) $(misc) html/
 	rsync -avzu --delete --progress --rsh='ssh -i ~/.ssh/vultr_id_ed25519' html/ root@vultr:/var/www/html/
 clean:
-	rm -rvf html lazyfeed
+	rm -rvf html lazyfeed drafts/*.html
 .PHONY: clean publish open drafts
