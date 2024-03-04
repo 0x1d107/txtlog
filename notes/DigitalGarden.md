@@ -1,5 +1,5 @@
 # Digital Garden
-Digital garden is a collection of non-chronologincal notes linked to other pages.
+Digital garden is a collection of non-chronologincal notes linked to other pages. Unlike the blog, these notes are constantly work-in-progress.  
 
 ## Articles about digital gardens
 - [A Brief History & Ethos of the Digital Garden](https://maggieappleton.com/garden-history)
