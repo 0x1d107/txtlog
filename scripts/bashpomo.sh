@@ -26,7 +26,8 @@ timer_wait(){
         TIME_NOW=$(date +%s)
         PERCENT=$(( ( $TIME_NOW - $TIME_START ) * 100 / ($TIME_END - $TIME_START) ))
         [ ${PAUSE:-0} -eq 0 ]&& \
-            eprintf "[%s-%s] %s %d%% %c\r" "$(datefmt $REAL_START)" "$(datefmt $TIME_END)" "$(datediff $TIME_END $TIME_NOW)" "$PERCENT" "${sp:i++%${#sp}:1}"
+            eprintf "[%s-%s] %s %d%% %c\r" "$(datefmt $REAL_START)" "$(datefmt $TIME_END)" \
+			"$(datediff $TIME_END $TIME_NOW)" "$PERCENT" "${sp:i++%${#sp}:1}"
         read -n 1 -t 1 -s action_ch
         case "$action_ch" in
             "b" | "B") break ;;
