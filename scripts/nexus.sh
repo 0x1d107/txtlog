@@ -1,24 +1,16 @@
+#!/bin/bash
+# @desc Minimal hacked-together nex browser
 URL='nex.nightfall.city/'
 LINK=/
 while [ -n "$LINK" ]
 do
     HOST=${URL%%/*}
     QUERY=${URL#*/}
-    PAGE=$(mktemp nexpage.XXXX)
+    PAGE=$(mktemp nexpage.XXXX.txt)
     echo /$QUERY |nc $HOST 1900 > $PAGE
     clear
     echo "=> nex://$URL <="
-    if grep 'text\|empty' <(file -i $PAGE) >/dev/null
-    then
-        cat $PAGE
-        if [ $(tput lines) -lt $(wc -l < $PAGE) ]
-        then
-            less $PAGE
-        fi
-    else
-        file -i $PAGE
-        xdg-open $PAGE
-    fi
+    cat $PAGE
     unset LINK
     select LINK in . .. $(grep '^=>' $PAGE|cut -d' ' -f 2)
     do

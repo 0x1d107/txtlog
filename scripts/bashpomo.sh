@@ -1,4 +1,5 @@
 #!/bin/bash
+# @desc Small pomodoro timer in bash. Should be run in tmux session.
 SCRIPTDIR=$(dirname $(readlink -f $0))
 eprintf(){
     printf "$@" >&2
@@ -12,7 +13,7 @@ datediff(){
 setstatus(){
     eprintf "%s\n" "$1"
     notify-send "$1"
-    #bash $SCRIPTDIR/telegram.sh "$1"
+    bash $SCRIPTDIR/telegram.sh "$1"
 }
 timer_wait(){
     TIME_START="$(date +%s)"

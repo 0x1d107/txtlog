@@ -2,9 +2,7 @@
 cat <<HDR
 <html>
 	<head>
-		<title> 
-			txt.log
-		</title>
+		<title> txt.log </title>
 		<link rel="stylesheet" href="style.css" />
         <link rel="alternate" type="application/rss+xml" href="feed.xml"/>
 	</head>
