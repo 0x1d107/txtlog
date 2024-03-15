@@ -34,7 +34,7 @@ html/%.html:posts/%.md bin/itex2MML | html
 	lowdown -s --parse-math -mcss=style.css -thtml $<  | bash bin/proc.sh > $@
 	bash bin/lazyidx.sh $<
 	bash bin/lazyfeed.sh $<
-html/scripts/index.html: $(scripts_src) | html
+html/scripts/index.html:bin/mkscriptidx.sh $(scripts_src) | html
 	bash bin/mkscriptidx.sh > $@
 	cp -v scripts/* html/scripts/
 html/scripts/%.html: scripts/% | html

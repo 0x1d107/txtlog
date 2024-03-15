@@ -11,9 +11,9 @@ cat << HDR
 <thead><tr><th>Date</th><th>Title</th><th>Description</th></tr></thead>
 <tbody>
 HDR
-for script in $(basename -a scripts/*)
+for script in $(basename -a $(ls -t scripts/*))
 do
-echo "<tr><td>$(stat -c '%.10y' scripts/$script)</td><td><a href="$script.html">$script</a></td><td>$(grep -Eo '[@]desc .*' scripts/$script|cut -d' ' -f2-)</td>"
+echo "<tr><td>$(date -r scripts/$script +'%Y-%m-%d')</td><td><a href="$script.html">$script</a></td><td>$(grep -Eo '[@]desc .*' scripts/$script|cut -d' ' -f2-)</td>"
 done
 cat <<FTR
 </tbody>
