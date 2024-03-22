@@ -14,7 +14,7 @@ all_html=$(pages) $(notes) $(scripts_html)
 gzip=$(patsubst %.html,%.html.gz, $(all_html))
 styles=$(wildcard *.css)
 misc=$(wildcard *.xml) $(wildcard *.xsl) $(wildcard *.js) $(wildcard static/*) robots.txt favicon.ico
-all:html/index.html.gz html/feed.xml.gz $(gzip) $(draft_pages) $(scripts_html)
+all:html/index.html.gz html/feed.xml.gz $(gzip) $(draft_pages) $(all_html)
 
 drafts/%.html:drafts/%.md bin/itex2MML
 	lowdown -s --parse-math -mcss=../static/style.css -thtml $<  | bash bin/proc.sh > $@

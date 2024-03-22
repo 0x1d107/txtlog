@@ -25,5 +25,5 @@ them.
 |--------|---------------------------------------------------------------|
 |  email | yablinchik {at} gmail [dot] com       						 |
 |telegram| [@dev_stdout](https://t.me/dev_stdout)                        |
-|matrix  | [@0x1d107:matrix.org](https://matrix.to/#/@0x1d107:matrix.org)|
-|jabber  |  throw17@404.city											 |
+|matrix  | [@0x1d107:matrix.org](matrix:u/0x1d107:matrix.org)            |
+|jabber  | [throw17@404.city](xmpp:throw17@404.city)					 |

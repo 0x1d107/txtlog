@@ -16,6 +16,11 @@ a{
 a:visited{
   color:#32a836;
 }
+nav{
+  display:flex;
+  justify-content: space-between;
+  text-align:center;
+}
 h1{
   text-align: center;
 }

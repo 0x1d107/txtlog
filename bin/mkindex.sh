@@ -8,6 +8,14 @@ cat <<HDR
 	</head>
 <body>
 <h1> txt.log </h1>
+<nav> 
+<a href="notes/index.html">Notes</a> 
+<a href="scripts/index.html">Scripts</a> 
+<a href="0x1d107.xml">Microblog</a>  
+<a href="https://git.0x1d107.xyz">Gitea</a>
+<a href="contacts.html">About</a> 
+
+</nav>
 $(lowdown README)
 <h2> Posts </h2>
 <table id="posts">
