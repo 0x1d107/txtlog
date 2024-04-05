@@ -6,6 +6,7 @@ import json
 import hashlib
 from tqdm import tqdm
 import sys, os
+# @desc MTS music downloader. Hashing algorithm was taken from https://github.com/llistochek/yandex-music-downloader
 
 MTS_MUSIC = "https://music.mts.ru"
 """
@@ -115,8 +116,7 @@ for i, trk in enumerate(tracks):
 			file.initTag()
 			file.tag.album = album_info['title']
 			file.tag.artist = ",".join(a['name'] for a in trk['artists'])
-			file.tag.album_artist = ",".join(a['name']
-											 for a in album_info['artists'])
+			file.tag.album_artist = ",".join(a['name'] for a in album_info['artists'])
 			file.tag.title = trk['title']
 			file.tag.track_num = i+1
 			file.tag.images.set(eyed3.id3.frames.ImageFrame.FRONT_COVER, coverdata, 'image/jpeg')
