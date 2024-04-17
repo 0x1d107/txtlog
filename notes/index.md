@@ -16,9 +16,12 @@ of them appeared in my
 - [Projects.md]
 
 ## Vim keybindings
+These are keybindings that I use while editing this wiki.
 
 ```vim
 noremap <leader>gf :hide e <cfile><cr>
 noremap <leader><space> ciw[.md]<esc>3hP
 ```
+
+For entire Vim configuration see [VimRC.md]
 

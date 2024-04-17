@@ -108,7 +108,7 @@ for i, trk in enumerate(tracks):
 						key=lambda x: x['bitrateInKbps'])
 		trkformat = best_info['codec']
 		best_link = best_info['downloadInfoUrl']
-		filename = f"{album_dir}/{i:02d}. {trkname}.{trkformat}"
+		filename = f"{album_dir}/{i:02d}. {trkname.replace('/','_')}.{trkformat}"
 		download_file(get_file_download_Link(best_link), filename)
 		try:
 			import eyed3
