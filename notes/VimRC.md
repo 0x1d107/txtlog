@@ -2,7 +2,7 @@
 Recently, I switched back from NeoVim to Vim9. 
 To use this configuration, install the [moonfly](https://github.com/bluz71/vim-moonfly-colors) colorscheme and [lsp support plugin](https://github.com/yegappan/lsp) for vim9.
 
-```sh
+```
 mkdir -p ~/.vim/pack/{colors/start,plugins/opt}
 git clone https://github.com/bluz71/vim-moonfly-colors ~/.vim/pack/colors/start/moonfly
 git clone https://github.com/yegappan/lsp ~/.vim/pack/plugins/opt/lsp
@@ -23,6 +23,7 @@ set keymap=russian-jcukenwin
 set iminsert=0
 set imsearch=0
 set spelllang=en_us,ru_ru
+set mouse=a
 
 noremap <leader>gf :hide e <cfile><cr>
 noremap <leader><space> ciw[.md]<esc>3hP
