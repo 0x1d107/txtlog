@@ -23,5 +23,5 @@ noremap <leader>gf :hide e <cfile><cr>
 noremap <leader><space> ciw[.md]<esc>3hP
 ```
 
-For entire Vim configuration see [VimRC.md]
+For entire Vim configuration see [vimrc.md]
 
