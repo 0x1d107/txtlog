@@ -1,5 +1,7 @@
 #!/bin/env python
 import lxml.html as lh
+from bs4 import BeautifulSoup
+from lxml import etree
 import urllib.request as rq
 from urllib.error import HTTPError
 import json
@@ -58,12 +60,13 @@ def download_file(url, filename):
 
 
 def get_album_info(album_id):
-	tree = lh.parse(rq.urlopen(MTS_MUSIC+f'/album/{album_id}'))
-	return json.loads(tree.xpath('//script/text()')[0])['props']['pageProps'][
+	s = BeautifulSoup(rq.urlopen(MTS_MUSIC+f'/album/{album_id}'),'lxml')
+	return json.loads(s.find(id='__NEXT_DATA__').text)['props']['pageProps'][
 			'albumItem']
 def get_playlist_info(playlist_id):
-	tree = lh.parse(rq.urlopen(MTS_MUSIC+f'/playlist/{playlist_id}'))
-	return json.loads(tree.xpath('//script/text()')[0])['props']['pageProps'][
+	s = BeautifulSoup(rq.urlopen(MTS_MUSIC+f'/playlist/{playlist_id}'),'lxml')
+	print(s.find(id='__NEXT_DATA__').text)
+	return json.loads(s.find(id='__NEXT_DATA__').text)['props']['pageProps'][
 			'playlistItem']
 	
 

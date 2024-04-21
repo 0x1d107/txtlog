@@ -1,6 +1,8 @@
 # Vim configuration
 Recently, I switched back from NeoVim to Vim9. 
-To use this configuration, install the [moonfly](https://github.com/bluz71/vim-moonfly-colors) colorscheme and [lsp support plugin](https://github.com/yegappan/lsp) for vim9.
+To use this configuration, install the
+[moonfly](https://github.com/bluz71/vim-moonfly-colors) colorscheme and 
+[lsp support plugin](https://github.com/yegappan/lsp) for vim9.
 
 ```
 mkdir -p ~/.vim/pack/{colors/start,plugins/opt}

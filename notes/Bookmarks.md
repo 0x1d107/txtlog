@@ -11,6 +11,8 @@
   Project HOWTOs
 - https://tldp.org/guides.html -- The Linux Documentation Project Guides
 - https://awesome-selfhosted.net -- List of software to self-host here
+- [example bspwmrc](https://raw.githubusercontent.com/baskerville/bspwm/master/examples/bspwmrc) 
+- [example sxhkdrc](https://raw.githubusercontent.com/baskerville/bspwm/master/examples/sxhkdrc)
 
 ## Software dev
 - https://en.cppreference.com/w/cpp/links/libs -- CPP libraries
