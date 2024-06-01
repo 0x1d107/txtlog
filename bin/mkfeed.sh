@@ -1,6 +1,6 @@
 #!/bin/bash
 HOST="https://0x1d107.xyz"
-TITLE="Blog feed"
+TITLE="0x1d107's txt.log"
 cat << HDR
 <rss version="2.0">
 <channel>
