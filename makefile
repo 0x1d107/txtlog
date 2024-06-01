@@ -50,6 +50,7 @@ bin/itex2MML:
 	ln bin/itex-src/itex2MML bin/itex2MML
 
 open:all
+	-xdg-open html/index.html
 	-flatpak-spawn --host xdg-open html/index.html
 	-open -a Safari html/index.html
 publish: all
