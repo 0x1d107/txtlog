@@ -13,7 +13,7 @@ cat << HDR
 HDR
 for script in $(basename -a $(ls -t scripts/*))
 do
-echo "<tr><td>$(date -r scripts/$script +'%Y-%m-%d')</td><td><a href="$script.html">$script</a></td><td>$(grep -Eo '[@]desc .*' scripts/$script|cut -d' ' -f2-)</td>"
+echo "<tr><td style=\"white-space:nowrap;\">$(date -r scripts/$script +'%Y-%m-%d')</td><td><a href="$script.html">$script</a></td><td>$(grep -Eo '[@]desc .*' scripts/$script|cut -d' ' -f2-)</td>"
 done
 cat <<FTR
 </tbody>
