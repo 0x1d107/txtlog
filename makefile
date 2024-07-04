@@ -17,7 +17,7 @@ misc=$(wildcard *.xml) $(wildcard *.xsl) $(wildcard *.js) $(wildcard static/*) r
 all:html/index.html.gz html/feed.xml.gz $(gzip) $(draft_pages) $(all_html)
 
 drafts/%.html:drafts/%.md bin/itex2MML
-	lowdown -s --parse-math -mcss=../static/style.css -thtml $<  | bash bin/proc.sh > $@
+	lowdown -s --parse-math -mcss=../static/style.css $<  | bash bin/proc.sh > $@
 
 html/index.html:bin/mkindex.sh README $(pages) $(styles) $(misc) | html
 	bash bin/mkindex.sh > $@
@@ -29,9 +29,9 @@ html/feed.xml:bin/mkfeed.sh $(pages) | html
 html:
 	mkdir -p html/notes html/scripts
 html/notes/%.html: notes/%.md | html
-	bash bin/autolink.sh $< | lowdown -s --parse-math -mcss=../style.css -mtitle=$$(basename $<) -thtml | bash bin/proc.sh > $@
+	bash bin/autolink.sh $< | lowdown -s --parse-math -mcss=../style.css -mtitle=$$(basename $<) | bash bin/proc.sh > $@
 html/%.html:posts/%.md bin/itex2MML | html
-	lowdown -s --parse-math -mcss=style.css -thtml $<  | bash bin/proc.sh > $@
+	lowdown -s --parse-math -mcss=style.css $<  | bash bin/proc.sh > $@
 	bash bin/lazyidx.sh $<
 	bash bin/lazyfeed.sh $<
 html/scripts/index.html:bin/mkscriptidx.sh $(scripts_src) | html
