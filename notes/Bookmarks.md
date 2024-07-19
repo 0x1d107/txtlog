@@ -26,7 +26,7 @@
 - https://www.bigocheatsheet.com/ -- Big O cheat-sheet
 - https://www.codeabbey.com/ -- another place to practice competitive
   programming problems
-- https://www.redblobgames.com/pathfinding/a-star/introduction.html -- A*
+- https://www.redblobgames.com/pathfinding/a-star/introduction.html -- A\*
   path-finding
 - https://roadmap.sh/computer-science -- CS curriculum roadmap
 - https://neetcode.io -- Practice Leetcode problems for interview
