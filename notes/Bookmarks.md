@@ -39,5 +39,3 @@
 - [University](https://drive.google.com/drive/folders/1ZInRVaDnP6G3HFFpbaH0DlUC96zOF-wM)
   -- My Google Drive directory for the university stuff
 
-## See also
-- [Neowiki](https://neowiki.tiddlyhost.com) -- Private wiki, powered by [FeatherWiki](https://feather.wiki/)
