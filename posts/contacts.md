@@ -21,9 +21,9 @@ them.
 - Esolangs ;) 
 
 ## Contacts
-|service | contact                                                       |
-|--------|---------------------------------------------------------------|
-|  email | yablinchik {at} gmail [dot] com       						 |
-|telegram| [@dev_stdout](https://t.me/dev_stdout)                        |
-|matrix  | [@0x1d107:matrix.org](matrix:u/0x1d107:matrix.org)            |
-|jabber  | [throw17@404.city](xmpp:throw17@404.city)					 |
+|service | contact                                                           |
+|--------|-------------------------------------------------------------------|
+|  email | someone {at} this domain  		       						     |
+|telegram| [@dev_stdout](https://t.me/dev_stdout)                            |
+|matrix  | [@hogweed:hot-chilli.im](matrix:u/hogweed:hot-chilli.im)          |
+|jabber  |[hogweed@jabber.hot-chilli.net](xmpp:hogweed@jabber.hot-chilli.net)|
