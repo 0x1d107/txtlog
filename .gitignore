@@ -2,6 +2,7 @@ html
 lazyfeed
 drafts/*.html
 drafts/*.css
+index.db
 0x1d107.xml
 bin/itex-src
 bin/itex2MML

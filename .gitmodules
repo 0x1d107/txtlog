@@ -1,0 +1,3 @@
+[submodule "blgmd"]
+	path = blgmd
+	url = git@github.com:0x1d107/blgmd.git
